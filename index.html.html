@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nébula Sistemas — Engenharia de Software, Gestão e Projetos Acadêmicos</title>
+  <meta name="description" content="Transformamos ideias de negócio, ferramentas de gestão e projetos acadêmicos em sistemas sob medida. Preencha o briefing rápido e visualize um protótipo já na 1ª reunião." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#061120',
+              900: '#0B1D36',
+              800: '#12294A',
+              700: '#1A365D',
+            },
+            emeraldNebula: '#2E9E75',
+            cyanNebula: '#4FD1C5',
+            ice: '#CBD5E1',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #071326;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .nebula-bg {
+      background-color: #071326;
+      background-image:
+        radial-gradient(ellipse 80% 55% at 15% 10%, rgba(46, 158, 117, 0.16), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 15%, rgba(79, 209, 197, 0.14), transparent 55%),
+        radial-gradient(circle at 50% 90%, rgba(18, 41, 74, 0.55), transparent 65%);
+    }
+    .glass-card {
+      background: rgba(11, 29, 54, 0.72);
+      border: 1px solid rgba(203, 213, 225, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    .glass-card-hover {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(79, 209, 197, 0.45);
+      box-shadow: 0 14px 36px -12px rgba(79, 209, 197, 0.2);
+    }
+    .option-card {
+      transition: all 0.18s ease;
+    }
+    .option-card.selected {
+      background: rgba(46, 158, 117, 0.18);
+      border-color: #4FD1C5;
+      box-shadow: 0 0 0 1px rgba(79, 209, 197, 0.35);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2E9E75 0%, #248662 100%);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 8px 24px -6px rgba(46, 158, 117, 0.55);
+      transform: translateY(-1px);
+    }
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .input-nebula {
+      background: rgba(6, 17, 32, 0.78);
+      border: 1px solid rgba(203, 213, 225, 0.2);
+      color: #F8FAFC;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .input-nebula:focus {
+      outline: none;
+      border-color: #4FD1C5;
+      box-shadow: 0 0 0 3px rgba(79, 209, 197, 0.16);
+    }
+    .input-nebula::placeholder {
+      color: #64748B;
+    }
+    .star-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="nebula-bg min-h-screen flex flex-col antialiased selection:bg-cyanNebula/30 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER FIXO                                                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-navy-950/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <button onclick="showHome()" class="flex items-center gap-3 group focus:outline-none text-left">
+        <div class="w-9 h-9 rounded-xl bg-navy-800 border border-cyanNebula/30 flex items-center justify-center shadow-inner group-hover:border-cyanNebula/70 transition-colors">
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="11.5" stroke="#4FD1C5" stroke-width="1.6" stroke-dasharray="3 2.5" opacity="0.75"/>
+            <ellipse cx="18" cy="18" rx="14" ry="6.2" transform="rotate(-28 18 18)" stroke="#2E9E75" stroke-width="1.8"/>
+            <circle cx="18" cy="18" r="3.6" fill="#4FD1C5"/>
+            <circle cx="28.5" cy="12" r="2.1" fill="#FFFFFF"/>
+            <circle cx="8.5" cy="23.5" r="1.6" fill="#2E9E75"/>
+          </svg>
+        </div>
+        <span class="font-display font-bold text-lg tracking-tight text-white">Nébula Sistemas</span>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#solucoes" onclick="navigateSection('solucoes')" class="hover:text-cyanNebula transition-colors">Soluções</a>
+        <a href="#como-funciona" onclick="navigateSection('como-funciona')" class="hover:text-cyanNebula transition-colors">Como Funciona</a>
+        <a href="#segmentos" onclick="navigateSection('segmentos')" class="hover:text-cyanNebula transition-colors">Segmentos</a>
+        <a href="#duvidas" onclick="navigateSection('duvidas')" class="hover:text-cyanNebula transition-colors">Dúvidas</a>
+      </nav>
+
+      <!-- CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <button onclick="openBriefing()" class="btn-primary text-white text-sm font-semibold px-4 py-2 rounded-lg shadow">
+          Solicitar Projeto
+        </button>
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-white/10" aria-label="Abrir menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-navy-950 px-4 py-3 space-y-2 text-sm">
+      <a href="#solucoes" onclick="toggleMobileMenu(); navigateSection('solucoes')" class="block py-2 text-slate-200 hover:text-cyanNebula">Soluções</a>
+      <a href="#como-funciona" onclick="toggleMobileMenu(); navigateSection('como-funciona')" class="block py-2 text-slate-200 hover:text-cyanNebula">Como Funciona</a>
+      <a href="#segmentos" onclick="toggleMobileMenu(); navigateSection('segmentos')" class="block py-2 text-slate-200 hover:text-cyanNebula">Segmentos</a>
+      <a href="#duvidas" onclick="toggleMobileMenu(); navigateSection('duvidas')" class="block py-2 text-slate-200 hover:text-cyanNebula">Dúvidas</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: HOME PAGE INSTITUCIONAL                                       -->
+  <!-- ===================================================================== -->
+  <main id="view-home" class="flex-1">
+
+    <!-- HERO -->
+    <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <!-- Subtle decorative stars -->
+      <span class="star-dot w-1 h-1 top-14 left-[12%]"></span>
+      <span class="star-dot w-1.5 h-1.5 top-28 left-[38%]"></span>
+      <span class="star-dot w-1 h-1 top-10 right-[22%]"></span>
+      <span class="star-dot w-1 h-1 bottom-20 left-[25%]"></span>
+      <span class="star-dot w-1.5 h-1.5 bottom-16 right-[14%]"></span>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/80 border border-cyanNebula/30 text-cyanNebula text-xs font-semibold tracking-wide">
+            <span>✦</span>
+            <span>Engenharia de Software • Gestão • Pesquisa Científica</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight text-white">
+            Transformamos ideias de negócio, ferramentas de gestão e projetos acadêmicos em
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emeraldNebula to-cyanNebula">sistemas sob medida</span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Sem jargões técnicos e sem burocracia. Você responde um briefing rápido de 5 a 8 minutos e, já na nossa primeira reunião, visualiza um protótipo interativo desenhado para a sua operação ou pesquisa.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="openBriefing()" class="btn-primary text-white font-semibold px-6 py-3.5 rounded-xl flex items-center gap-2 text-sm sm:text-base">
+              <span>Começar Briefing do Projeto</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a href="#solucoes" class="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-100 font-semibold text-sm sm:text-base transition-colors">
+              Ver Soluções
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Card: Jornada Nébula -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-2xl p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emeraldNebula animate-pulse"></span>
+                <span class="text-xs font-bold tracking-widest text-cyanNebula uppercase">Jornada Nébula</span>
+              </div>
+              <span class="text-xs text-slate-400">Clareza desde o dia 1</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="rounded-xl bg-navy-950/60 border border-white/10 p-4 flex gap-3.5 items-start">
+                <div class="w-9 h-9 rounded-lg bg-emeraldNebula/15 border border-emeraldNebula/35 text-cyanNebula flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-white text-sm">1. Sua Ideia ou Pesquisa</h3>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Você descreve sua dor, rotina de gestão ou protocolo científico em linguagem natural.</p>
+                </div>
+              </div>
+
+              <div class="flex justify-center text-cyanNebula/60 text-xs">↓</div>
+
+              <div class="rounded-xl bg-navy-950/60 border border-white/10 p-4 flex gap-3.5 items-start">
+                <div class="w-9 h-9 rounded-lg bg-cyanNebula/15 border border-cyanNebula/35 text-cyanNebula flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-white text-sm">2. Protótipo na 1ª Reunião</h3>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Você já navega por uma prévia visual do seu sistema antes mesmo de começar a codificação.</p>
+                </div>
+              </div>
+
+              <div class="flex justify-center text-cyanNebula/60 text-xs">↓</div>
+
+              <div class="rounded-xl bg-navy-950/60 border border-white/10 p-4 flex gap-3.5 items-start">
+                <div class="w-9 h-9 rounded-lg bg-emeraldNebula/15 border border-emeraldNebula/35 text-emeraldNebula flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-white text-sm">3. Sistema Sob Medida</h3>
+                  <p class="text-xs text-slate-400 mt-1 leading-relaxed">Entrega segura, escalável, documentada e com treinamento completo para sua equipe.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUÇÕES (6 TRILHAS) -->
+    <section id="solucoes" class="py-16 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold tracking-widest uppercase text-cyanNebula">O que construímos</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">Escolha o tipo de solução ideal para o seu momento</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">Clique em qualquer cartão abaixo para abrir o briefing já adaptado às perguntas daquela solução.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Trilha A -->
+          <button onclick="openBriefing('A')" class="glass-card glass-card-hover rounded-2xl p-6 text-left flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-cyanNebula/15 text-cyanNebula border border-cyanNebula/25">Trilha A</span>
+                <span class="text-slate-400 group-hover:text-cyanNebula transition-colors">→</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Site Institucional & Landing Page</h3>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">Páginas rápidas, modernas e responsivas para apresentar sua marca, serviços e captar clientes pelo WhatsApp ou formulário.</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 text-xs text-emeraldNebula font-semibold">Selecionar esta solução</div>
+          </button>
+
+          <!-- Trilha B -->
+          <button onclick="openBriefing('B')" class="glass-card glass-card-hover rounded-2xl p-6 text-left flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-cyanNebula/15 text-cyanNebula border border-cyanNebula/25">Trilha B</span>
+                <span class="text-slate-400 group-hover:text-cyanNebula transition-colors">→</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Loja Virtual, Catálogo & Pedidos</h3>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">Vitrine digital, carrinho com Pix/cartão ou pedido direto no WhatsApp, cálculo de entrega e controle de estoque.</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 text-xs text-emeraldNebula font-semibold">Selecionar esta solução</div>
+          </button>
+
+          <!-- Trilha C -->
+          <button onclick="openBriefing('C')" class="glass-card glass-card-hover rounded-2xl p-6 text-left flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-cyanNebula/15 text-cyanNebula border border-cyanNebula/25">Trilha C</span>
+                <span class="text-slate-400 group-hover:text-cyanNebula transition-colors">→</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Agendamentos, Consultas & Reservas</h3>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">Sistemas para clínicas, salas, equipamentos e eventos com bloqueio de conflitos, aprovações, recorrência e lembretes.</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 text-xs text-emeraldNebula font-semibold">Selecionar esta solução</div>
+          </button>
+
+          <!-- Trilha D -->
+          <button onclick="openBriefing('D')" class="glass-card glass-card-hover rounded-2xl p-6 text-left flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emeraldNebula/20 text-emeraldNebula border border-emeraldNebula/35">Trilha D</span>
+                <span class="text-slate-400 group-hover:text-cyanNebula transition-colors">→</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Ferramentas de Gestão & Processos</h3>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">Sistemas internos sob medida (ERP/CRM), controle financeiro, estoque, chamados, fluxos de aprovação e dashboards gerenciais.</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 text-xs text-emeraldNebula font-semibold">Selecionar esta solução</div>
+          </button>
+
+          <!-- Trilha E -->
+          <button onclick="openBriefing('E')" class="glass-card glass-card-hover rounded-2xl p-6 text-left flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-cyanNebula/15 text-cyanNebula border border-cyanNebula/25">Trilha E</span>
+                <span class="text-slate-400 group-hover:text-cyanNebula transition-colors">→</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Aplicativo, Plataforma & SaaS</h3>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">Produtos digitais inéditos, aplicativos mobile/web e plataformas por assinatura construídas em etapas ágeis (MVP).</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 text-xs text-emeraldNebula font-semibold">Selecionar esta solução</div>
+          </button>
+
+          <!-- Trilha F -->
+          <button onclick="openBriefing('F')" class="glass-card glass-card-hover rounded-2xl p-6 text-left flex flex-col justify-between group border-cyanNebula/30">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-cyanNebula/20 text-cyanNebula border border-cyanNebula/40">Trilha F • Acadêmico</span>
+                <span class="text-slate-400 group-hover:text-cyanNebula transition-colors">→</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white">Projetos Acadêmicos, Pesquisa & Dados</h3>
+              <p class="text-slate-400 text-sm mt-2 leading-relaxed">Apps e sistemas para TCC, Mestrado e Doutorado: rastreio clínico em saúde, ferramentas de análises estatísticas, coleta (eCRF) e gráficos.</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-white/10 text-xs text-cyanNebula font-semibold">Selecionar esta solução</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="py-16 border-t border-white/10 bg-navy-950/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold tracking-widest uppercase text-cyanNebula">Processo Transparente</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">Como tiramos sua ideia do papel</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="glass-card rounded-2xl p-5">
+            <span class="font-display text-2xl font-bold text-emeraldNebula">01</span>
+            <h3 class="font-semibold text-white mt-2">Briefing Inteligente</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">Você responde perguntas diretas adaptadas ao seu tipo de projeto, sem termos difíceis.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <span class="font-display text-2xl font-bold text-cyanNebula">02</span>
+            <h3 class="font-semibold text-white mt-2">Reunião com Protótipo</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">Apresentamos uma prévia navegável do sistema, o escopo claro (MVP) e o investimento.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <span class="font-display text-2xl font-bold text-emeraldNebula">03</span>
+            <h3 class="font-semibold text-white mt-2">Construção Faseada</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">Você acompanha a evolução com prévias reais e valida o sistema em ambiente de testes.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <span class="font-display text-2xl font-bold text-cyanNebula">04</span>
+            <h3 class="font-semibold text-white mt-2">Entrega & Treinamento</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">Publicação em produção, treinamento da equipe e garantia técnica pós-lançamento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGMENTOS -->
+    <section id="segmentos" class="py-16 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold tracking-widest uppercase text-cyanNebula">Áreas de Atuação</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">Projetos desenhados para a realidade de cada setor</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div class="glass-card rounded-xl p-5">
+            <h3 class="font-semibold text-white">Saúde, Clínicas & Rastreio</h3>
+            <p class="text-slate-400 mt-1.5 text-xs leading-relaxed">Agendas médicas, protocolos de triagem/rastreio clínico, gestão de atendimentos e conformidade com LGPD.</p>
+          </div>
+          <div class="glass-card rounded-xl p-5">
+            <h3 class="font-semibold text-white">Pesquisa Acadêmica & Pós-Graduação</h3>
+            <p class="text-slate-400 mt-1.5 text-xs leading-relaxed">Sistemas para TCC, Mestrado e Doutorado com coleta estruturada, TCLE digital, anonimização e apoio à banca.</p>
+          </div>
+          <div class="glass-card rounded-xl p-5">
+            <h3 class="font-semibold text-white">Estatística & Ciência de Dados</h3>
+            <p class="text-slate-400 mt-1.5 text-xs leading-relaxed">Ferramentas web para análises estatísticas, dashboards interativos, importação CSV/Excel e integração com R/Python.</p>
+          </div>
+          <div class="glass-card rounded-xl p-5">
+            <h3 class="font-semibold text-white">Comércio, Varejo & Serviços</h3>
+            <p class="text-slate-400 mt-1.5 text-xs leading-relaxed">Catálogos online, pedidos integrados ao WhatsApp, controle de estoque e relacionamento com clientes (CRM).</p>
+          </div>
+          <div class="glass-card rounded-xl p-5">
+            <h3 class="font-semibold text-white">Educação & Centros de Estudo</h3>
+            <p class="text-slate-400 mt-1.5 text-xs leading-relaxed">Reserva de salas e auditórios, portais acadêmicos, controle de turmas, frequência e emissão de relatórios.</p>
+          </div>
+          <div class="glass-card rounded-xl p-5">
+            <h3 class="font-semibold text-white">Gestão Corporativa & Operações</h3>
+            <p class="text-slate-400 mt-1.5 text-xs leading-relaxed">Substituição de planilhas complexas por sistemas web rápidos com perfis de acesso, auditoria e indicadores.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="duvidas" class="py-16 border-t border-white/10 bg-navy-950/40">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="mb-8">
+          <span class="text-xs font-bold tracking-widest uppercase text-cyanNebula">Dúvidas Frequentes</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">Perguntas comuns antes de começar</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-list">
+          <div class="glass-card rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
+              <span>Preciso entender de programação para preencher o briefing?</span>
+              <span id="faq-icon-0" class="text-cyanNebula text-lg">+</span>
+            </button>
+            <div id="faq-body-0" class="hidden px-5 pb-4 text-sm text-slate-300 leading-relaxed">
+              De forma alguma. As perguntas foram pensadas na linguagem do seu dia a dia — basta contar qual problema você quer resolver ou qual objetivo da sua pesquisa, e nós cuidamos de toda a tradução técnica.
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
+              <span>Vocês desenvolvem sistemas para TCC, Mestrado, Doutorado ou pesquisa em saúde?</span>
+              <span id="faq-icon-1" class="text-cyanNebula text-lg">+</span>
+            </button>
+            <div id="faq-body-1" class="hidden px-5 pb-4 text-sm text-slate-300 leading-relaxed">
+              Sim! Temos uma trilha dedicada (Trilha F) para projetos acadêmicos e científicos — incluindo aplicativos de rastreio clínico, sistemas de coleta de dados com TCLE/LGPD, anonimização de participantes e plataformas de análises estatísticas com exportação para CSV, Excel, R ou Python.
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
+              <span>Como funciona o protótipo na primeira reunião?</span>
+              <span id="faq-icon-2" class="text-cyanNebula text-lg">+</span>
+            </button>
+            <div id="faq-body-2" class="hidden px-5 pb-4 text-sm text-slate-300 leading-relaxed">
+              Com base nas respostas que você envia no briefing, preparamos previamente um esboço visual interativo com a cara do seu projeto. Assim, na conversa de alinhamento, você já consegue visualizar telas e fluxos antes de aprovar qualquer orçamento.
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white">
+              <span>Após a entrega, o sistema e o código pertencem a mim?</span>
+              <span id="faq-icon-3" class="text-cyanNebula text-lg">+</span>
+            </button>
+            <div id="faq-body-3" class="hidden px-5 pb-4 text-sm text-slate-300 leading-relaxed">
+              Sim. Após a quitação do projeto, os direitos patrimoniais do código-fonte desenvolvido sob medida e o banco de dados pertencem integralmente ao contratante, com documentação clara e contrato transparente.
+            </div>
+          </div>
+        </div>
+
+        <!-- Final CTA Banner -->
+        <div class="mt-12 glass-card rounded-2xl p-7 sm:p-9 text-center border-emeraldNebula/35">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Pronto para transformar sua ideia em sistema?</h3>
+          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto">Preencha o briefing em poucos minutos e receba seu código de protocolo na hora.</p>
+          <button onclick="openBriefing()" class="btn-primary text-white font-semibold px-7 py-3.5 rounded-xl mt-6 inline-flex items-center gap-2">
+            <span>Iniciar Briefing Agora</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: FORMULÁRIO DE BRIEFING EM AMPULHETA (3 ETAPAS)                -->
+  <!-- ===================================================================== -->
+  <section id="view-briefing" class="hidden flex-1 py-10 sm:py-14 fade-in">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between mb-6">
+        <button onclick="showHome()" class="text-sm text-slate-400 hover:text-cyanNebula flex items-center gap-1.5 transition-colors">
+          <span>←</span>
+          <span>Voltar para a página inicial</span>
+        </button>
+        <span id="step-counter" class="text-xs font-semibold px-3 py-1 rounded-full bg-navy-800 border border-cyanNebula/30 text-cyanNebula">Etapa 1 de 3</span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mb-8">
+        <div class="flex justify-between text-xs text-slate-400 mb-2">
+          <span id="lbl-step-1" class="text-cyanNebula font-semibold">1. Triagem Geral</span>
+          <span id="lbl-step-2">2. Sua Solução</span>
+          <span id="lbl-step-3">3. Visual & Prazo</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-navy-800 overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-emeraldNebula to-cyanNebula transition-all duration-300" style="width: 33.3%"></div>
+        </div>
+      </div>
+
+      <!-- Validation Alert -->
+      <div id="form-error" class="hidden mb-5 rounded-xl bg-red-500/15 border border-red-400/40 px-4 py-3 text-sm text-red-200"></div>
+
+      <!-- FORM CONTAINER -->
+      <form id="briefing-form" onsubmit="return false;" class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+
+        <!-- ==================== ETAPA 1 ==================== -->
+        <div id="step-1" class="space-y-6">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-white">Conte-nos sobre o seu projeto</h2>
+            <p class="text-sm text-slate-400 mt-1">Apenas esta primeira etapa é obrigatória. Responda com suas próprias palavras — leva cerca de 5 a 8 minutos.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-200 mb-1.5" for="nomeCliente">Seu nome completo <span class="text-cyanNebula">*</span></label>
+              <input id="nomeCliente" type="text" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm" placeholder="Ex.: Mariana Souza" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-200 mb-1.5" for="empresaProjeto">Empresa, instituição ou projeto <span class="text-cyanNebula">*</span></label>
+              <input id="empresaProjeto" type="text" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm" placeholder="Ex.: Clínica Vida / Mestrado UFRN" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-200 mb-1.5" for="segmento">Segmento de atuação <span class="text-cyanNebula">*</span></label>
+              <select id="segmento" onchange="toggleOutroSegmento()" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm">
+                <option value="">Selecione uma opção...</option>
+                <option value="Comércio / Varejo">Comércio / Varejo</option>
+                <option value="Saúde / Clínicas / Hospitalar">Saúde / Clínicas / Hospitalar</option>
+                <option value="Educação / Ensino">Educação / Ensino</option>
+                <option value="Serviços / Corporativo">Serviços / Corporativo</option>
+                <option value="Pesquisa Científica / Acadêmico (TCC, Mestrado, Doutorado)">Pesquisa Científica / Acadêmico (TCC, Mestrado, Doutorado)</option>
+                <option value="Estatística / Ciência de Dados">Estatística / Ciência de Dados</option>
+                <option value="Outro">Outro segmento</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-200 mb-1.5" for="contato">Melhor contato (WhatsApp ou e-mail) <span class="text-cyanNebula">*</span></label>
+              <input id="contato" type="text" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm" placeholder="Ex.: (84) 99999-9999 ou email@..." />
+            </div>
+          </div>
+
+          <div id="wrap-segmento-outro" class="hidden">
+            <label class="block text-sm font-medium text-slate-200 mb-1.5" for="segmentoOutro">Qual é o seu segmento?</label>
+            <input id="segmentoOutro" type="text" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm" placeholder="Descreva brevemente sua área de atuação" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-200 mb-1.5" for="dorPrincipal">Qual é a principal dor, gargalo ou objetivo de pesquisa hoje? <span class="text-cyanNebula">*</span></label>
+            <p class="text-xs text-slate-400 mb-2">Conte o que hoje toma mais tempo, depende de planilhas/papel, gera retrabalho ou o que o seu estudo precisa viabilizar.</p>
+            <textarea id="dorPrincipal" rows="3" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm" placeholder="Escreva do seu jeito..."></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-200 mb-1.5" for="criterioSucesso">Se o sistema já estivesse no ar hoje, o que mudaria na prática para você considerá-lo um sucesso? <span class="text-cyanNebula">*</span></label>
+            <textarea id="criterioSucesso" rows="2" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm" placeholder="Ex.: Reduzir erros, agilizar atendimentos, coletar dados da pesquisa com segurança..."></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-200 mb-1.5">Qual opção melhor descreve o que você precisa construir agora? <span class="text-cyanNebula">*</span></label>
+            <p class="text-xs text-slate-400 mb-3">A próxima etapa vai exibir somente perguntas voltadas para a opção escolhida.</p>
+            <div class="grid sm:grid-cols-2 gap-3" id="trilha-cards">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex justify-end">
+            <button type="button" onclick="goToStep(2)" class="btn-primary text-white font-semibold px-6 py-3 rounded-xl text-sm flex items-center gap-2">
+              <span>Continuar para Etapa 2</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== ETAPA 2 (CONDICIONAL) ==================== -->
+        <div id="step-2" class="hidden space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+            <div>
+              <span id="step2-badge" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyanNebula/15 text-cyanNebula border border-cyanNebula/30 mb-2"></span>
+              <h2 id="step2-title" class="font-display text-xl sm:text-2xl font-bold text-white"></h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Responda o que souber — se tiver dúvida em algum item, alinhamos juntos na reunião.</p>
+            </div>
+          </div>
+
+          <div id="dynamic-track-questions" class="space-y-6">
+            <!-- Rendered dynamically based on selected track A-F -->
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+            <button type="button" onclick="goToStep(1)" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-sm font-medium transition-colors">
+              ← Voltar
+            </button>
+            <button type="button" onclick="goToStep(3)" class="btn-primary text-white font-semibold px-6 py-3 rounded-xl text-sm flex items-center gap-2">
+              <span>Continuar para Etapa 3</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== ETAPA 3 (FECHAMENTO) ==================== -->
+        <div id="step-3" class="hidden space-y-6 fade-in">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-white">Acessos, visual e expectativas</h2>
+            <p class="text-sm text-slate-400 mt-1">Últimos detalhes (opcionais) para prepararmos um protótipo ainda mais próximo da sua visão.</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-200 mb-1.5" for="perfisUsuarios">Quem vai usar o sistema e existem níveis de acesso diferentes?</label>
+            <p class="text-xs text-slate-400 mb-2">Ex.: "Administradores veem tudo; atendentes ou pesquisadores cadastram dados; pacientes/clientes acessam só seus registros."</p>
+            <textarea id="perfisUsuarios" rows="2" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm" placeholder="Descreva os tipos de usuários previstos..."></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-200 mb-2">O sistema precisa se conectar a alguma ferramenta que você já usa?</label>
+            <div class="grid sm:grid-cols-2 gap-2.5 text-sm" id="integracoes-group">
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-navy-950/60 border border-white/10 cursor-pointer hover:border-cyanNebula/40">
+                <input type="checkbox" name="integracoes" value="WhatsApp / E-mail automático" class="accent-emerald-500 w-4 h-4" />
+                <span class="text-slate-200 text-xs sm:text-sm">WhatsApp / E-mail automático</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-navy-950/60 border border-white/10 cursor-pointer hover:border-cyanNebula/40">
+                <input type="checkbox" name="integracoes" value="Meios de pagamento (Pix, cartão, boleto)" class="accent-emerald-500 w-4 h-4" />
+                <span class="text-slate-200 text-xs sm:text-sm">Meios de pagamento (Pix, cartão)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-navy-950/60 border border-white/10 cursor-pointer hover:border-cyanNebula/40">
+                <input type="checkbox" name="integracoes" value="Planilhas (Excel / Google Sheets)" class="accent-emerald-500 w-4 h-4" />
+                <span class="text-slate-200 text-xs sm:text-sm">Planilhas (Excel / Google Sheets)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-navy-950/60 border border-white/10 cursor-pointer hover:border-cyanNebula/40">
+                <input type="checkbox" name="integracoes" value="Bases científicas (CSV, Python, R, REDCap)" class="accent-emerald-500 w-4 h-4" />
+                <span class="text-slate-200 text-xs sm:text-sm">Bases científicas (CSV, R, Python, REDCap)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-navy-950/60 border border-white/10 cursor-pointer hover:border-cyanNebula/40 sm:col-span-2">
+                <input type="checkbox" name="integracoes" value="Nenhuma integração por enquanto" class="accent-emerald-500 w-4 h-4" />
+                <span class="text-slate-200 text-xs sm:text-sm">Nenhuma integração por enquanto</span>
+              </label>
+            </div>
+            <input id="integracaoOutra" type="text" class="input-nebula w-full rounded-xl px-4 py-2 text-sm mt-2.5" placeholder="Outro sistema já existente? Especifique aqui (opcional)" />
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4 items-start">
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-medium text-slate-200 mb-1.5" for="referenciasVisuais">Identidade visual ou referências</label>
+              <textarea id="referenciasVisuais" rows="3" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm" placeholder="Já tem logotipo? Tem algum site, app ou painel cujo visual você admira?"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-200 mb-1.5" for="corMarca">Cor principal desejada</label>
+              <div class="p-3 rounded-xl bg-navy-950/60 border border-white/10 space-y-2.5">
+                <div class="flex items-center gap-3">
+                  <input id="corMarca" type="color" value="#2E9E75" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
+                  <span id="corMarcaHex" class="text-xs font-mono text-slate-300">#2E9E75</span>
+                </div>
+                <div class="flex gap-1.5 flex-wrap">
+                  <button type="button" onclick="setBrandColor('#2E9E75')" class="w-6 h-6 rounded-full border border-white/30" style="background:#2E9E75" title="Esmeralda"></button>
+                  <button type="button" onclick="setBrandColor('#2563EB')" class="w-6 h-6 rounded-full border border-white/30" style="background:#2563EB" title="Azul Clínico"></button>
+                  <button type="button" onclick="setBrandColor('#7C3AED')" class="w-6 h-6 rounded-full border border-white/30" style="background:#7C3AED" title="Roxo Tech"></button>
+                  <button type="button" onclick="setBrandColor('#EC4899')" class="w-6 h-6 rounded-full border border-white/30" style="background:#EC4899" title="Rosa Saúde"></button>
+                  <button type="button" onclick="setBrandColor('#D97706')" class="w-6 h-6 rounded-full border border-white/30" style="background:#D97706" title="Âmbar"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-200 mb-1.5" for="prazo">Prazo ou data limite desejada</label>
+              <select id="prazo" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm">
+                <option value="">Selecione...</option>
+                <option value="Urgente (até 30 dias)">Urgente (até 30 dias)</option>
+                <option value="Curto prazo (1 a 3 meses)">Curto prazo (1 a 3 meses)</option>
+                <option value="Médio prazo (3 a 6 meses)">Médio prazo (3 a 6 meses)</option>
+                <option value="Sem pressa — foco em planejar bem">Sem pressa — foco em planejar bem</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-200 mb-1.5" for="faixaInvestimento">Faixa de investimento prevista</label>
+              <select id="faixaInvestimento" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm">
+                <option value="">Selecione...</option>
+                <option value="Até R$ 3.000">Até R$ 3.000</option>
+                <option value="De R$ 3.000 a R$ 8.000">De R$ 3.000 a R$ 8.000</option>
+                <option value="De R$ 8.000 a R$ 20.000">De R$ 8.000 a R$ 20.000</option>
+                <option value="Acima de R$ 20.000">Acima de R$ 20.000</option>
+                <option value="Orçamento acadêmico / bolsa / fomento">Orçamento acadêmico / bolsa / fomento</option>
+                <option value="Ainda não defini — quero entender o investimento">Ainda não defini — quero entender o investimento</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-200 mb-1.5" for="observacoesExtras">Ficou faltando alguma informação importante?</label>
+            <textarea id="observacoesExtras" rows="3" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm" placeholder="Regras específicas, datas de banca/lançamento, dúvidas ou ideias para fases futuras..."></textarea>
+          </div>
+
+          <!-- Cloud Error Fallback Box (hidden unless Firebase write fails) -->
+          <div id="submit-error-box" class="hidden rounded-xl bg-amber-500/15 border border-amber-400/40 p-4 text-sm text-amber-100 space-y-2">
+            <p class="font-semibold">Não foi possível conectar ao servidor neste momento.</p>
+            <p id="submit-error-detail" class="text-xs text-amber-200/90"></p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="submitBriefing()" class="px-3.5 py-2 rounded-lg bg-amber-500 text-navy-950 font-semibold text-xs">Tentar enviar novamente</button>
+              <button type="button" onclick="copyBackupSummary()" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-xs">Copiar resumo das respostas</button>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            <button type="button" onclick="goToStep(2)" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-sm font-medium transition-colors">
+              ← Voltar
+            </button>
+            <button id="btn-submit-briefing" type="button" onclick="submitBriefing()" class="btn-primary text-white font-semibold px-7 py-3 rounded-xl text-sm flex items-center gap-2">
+              <span id="btn-submit-text">Enviar Briefing do Projeto</span>
+              <span id="btn-submit-spinner" class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: CONFIRMAÇÃO + PROTOCOLO                                       -->
+  <!-- ===================================================================== -->
+  <section id="view-success" class="hidden flex-1 py-14 sm:py-20 fade-in">
+    <div class="max-w-xl mx-auto px-4 sm:px-6">
+      <div class="glass-card rounded-2xl p-8 text-center border-emeraldNebula/40 shadow-2xl">
+        <div class="w-16 h-16 rounded-2xl bg-emeraldNebula/20 border border-emeraldNebula/50 text-emeraldNebula flex items-center justify-center mx-auto mb-5">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-emeraldNebula/15 text-emeraldNebula border border-emeraldNebula/30 mb-3">
+          <span>●</span>
+          <span>Briefing registrado na nuvem com sucesso</span>
+        </span>
+
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Recebemos a sua ideia!</h2>
+        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+          Nossa equipe já tem acesso às suas respostas para analisar o escopo e preparar uma prévia visual antes da nossa primeira conversa.
+        </p>
+
+        <!-- Protocol Box -->
+        <div class="mt-6 rounded-xl bg-navy-950/80 border border-cyanNebula/30 p-5">
+          <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Código de Protocolo</p>
+          <p id="success-protocol" class="font-display text-2xl sm:text-3xl font-bold text-cyanNebula tracking-wider mt-1">NB-2026-0000</p>
+          <button onclick="copyProtocol()" id="btn-copy-protocol" class="mt-3 px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors">
+            Copiar protocolo
+          </button>
+        </div>
+
+        <!-- Summary -->
+        <div id="success-summary" class="mt-5 text-left rounded-xl bg-white/5 border border-white/10 p-4 text-xs sm:text-sm text-slate-300 space-y-1.5"></div>
+
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <button onclick="resetAndGoHome()" class="btn-primary text-white font-semibold px-6 py-3 rounded-xl text-sm">
+            Voltar à Página Inicial
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ INSTITUCIONAL                                                  -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-white/10 bg-navy-950/90 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-cyanNebula"></span>
+        <span class="font-display font-bold text-white text-sm">Nébula Sistemas</span>
+        <span class="text-slate-500">•</span>
+        <span>Engenharia de Software Sob Medida</span>
+      </div>
+      <p>© 2026 Nébula Sistemas. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DA APLICAÇÃO + CONEXÃO REAL COM FIREBASE FIRESTORE             -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // Configuração real do projeto Firebase (nebula-sistemas)
+    const firebaseConfig = {
+      apiKey: "AIzaSyAh2yZ1iizjTpaJ4s7fjXLBFmhqSY0wzl8",
+      authDomain: "nebula-sistemas.firebaseapp.com",
+      projectId: "nebula-sistemas",
+      storageBucket: "nebula-sistemas.firebasestorage.app",
+      messagingSenderId: "754151268269",
+      appId: "1:754151268269:web:4fcdcac584e3864bc58b24"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Definição das 6 Trilhas Condicionais (A a F)
+    const TRILHAS = {
+      A: {
+        code: "Trilha A",
+        nome: "Site Institucional ou Landing Page",
+        resumo: "Apresentação da marca, serviços e captação de contatos.",
+        perguntas: [
+          {
+            id: "acaoPrincipal",
+            label: "Qual é a ação principal que o visitante deve fazer na página?",
+            type: "radio",
+            options: [
+              "Chamar diretamente no WhatsApp",
+              "Preencher formulário de orçamento ou contato",
+              "Baixar material / catálogo / apresentação",
+              "Conhecer a empresa, serviços e credenciais"
+            ]
+          },
+          {
+            id: "secoesEssenciais",
+            label: "Quais seções são essenciais no seu site?",
+            type: "checkbox",
+            options: [
+              "Quem somos / História e diferenciais",
+              "Serviços ou catálogo de produtos",
+              "Portfólio ou depoimentos de clientes",
+              "Perguntas frequentes (FAQ)",
+              "Mapa de localização e contato",
+              "Blog ou artigos técnicos"
+            ]
+          },
+          {
+            id: "materialPronto",
+            label: "Você já possui domínio (.com.br) e textos/fotos prontos?",
+            type: "radio",
+            options: [
+              "Sim, já tenho domínio, textos e fotos prontos",
+              "Tenho apenas parte do material",
+              "Ainda não tenho — preciso de ajuda com isso"
+            ]
+          }
+        ]
+      },
+      B: {
+        code: "Trilha B",
+        nome: "Loja Virtual, Catálogo ou Pedidos",
+        resumo: "Venda online, catálogo digital, carrinho e controle de pedidos.",
+        perguntas: [
+          {
+            id: "volumeProdutos",
+            label: "Quantos produtos ou serviços aproximadamente serão cadastrados no início?",
+            type: "radio",
+            options: ["Até 50 itens", "De 51 a 300 itens", "Mais de 300 itens"]
+          },
+          {
+            id: "finalizacaoCompra",
+            label: "Como o cliente finaliza a compra ou pedido?",
+            type: "checkbox",
+            options: [
+              "Pagamento online no site (Pix, cartão, boleto)",
+              "Pedido montado no carrinho e enviado ao WhatsApp",
+              "Retirada presencial no estabelecimento",
+              "Entrega com cálculo de frete ou taxa por bairro"
+            ]
+          },
+          {
+            id: "estoqueNotaFiscal",
+            label: "Precisa controlar estoque automaticamente ou emitir nota fiscal integrada?",
+            type: "radio",
+            options: [
+              "Sim, estoque automático e nota fiscal",
+              "Apenas controle de estoque automático",
+              "Não por enquanto — apenas registro de pedidos"
+            ]
+          }
+        ]
+      },
+      C: {
+        code: "Trilha C",
+        nome: "Agendamentos, Consultas ou Reservas",
+        resumo: "Agenda de atendimentos, salas, espaços físicos ou eventos.",
+        perguntas: [
+          {
+            id: "oQueAgendar",
+            label: "O que será agendado ou reservado na plataforma?",
+            type: "checkbox",
+            options: [
+              "Consultas ou atendimentos com hora marcada",
+              "Salas, auditórios ou espaços físicos",
+              "Equipamentos ou recursos compartilhados",
+              "Aulas, turmas, treinamentos ou eventos"
+            ]
+          },
+          {
+            id: "tipoConfirmacao",
+            label: "O agendamento precisa de aprovação manual ou é confirmado automaticamente?",
+            type: "radio",
+            options: [
+              "Confirmação automática (se o horário estiver livre)",
+              "Aprovação manual pela equipe antes de confirmar",
+              "Híbrido — depende do serviço, sala ou solicitante"
+            ]
+          },
+          {
+            id: "recursosAgenda",
+            label: "Quais recursos são importantes na rotina?",
+            type: "checkbox",
+            options: [
+              "Lembretes automáticos por WhatsApp ou e-mail",
+              "Reagendamento ou cancelamento pelo usuário",
+              "Agendamentos recorrentes (semanais/mensais)",
+              "Bloqueio de horários, feriados e controle de capacidade"
+            ]
+          }
+        ]
+      },
+      D: {
+        code: "Trilha D",
+        nome: "Ferramentas de Gestão & Processos (ERP / CRM)",
+        resumo: "Controle interno, financeiro, estoque, fluxos e dashboards.",
+        perguntas: [
+          {
+            id: "controleAtual",
+            label: "Como essa gestão é feita hoje?",
+            type: "checkbox",
+            options: [
+              "Planilhas (Excel / Google Sheets)",
+              "Papel, cadernos ou fichas impressas",
+              "Mensagens no WhatsApp ou e-mail",
+              "Outro sistema que hoje não atende bem"
+            ]
+          },
+          {
+            id: "modulosPrioritarios",
+            label: "Quais módulos são prioridade absoluta na primeira versão?",
+            type: "checkbox",
+            options: [
+              "Cadastro de clientes, alunos ou pacientes",
+              "Controle financeiro (fluxo de caixa, contas)",
+              "Controle de estoque, entradas e saídas",
+              "Painéis de indicadores (Dashboards / BI)",
+              "Fluxo de tarefas, ordens de serviço ou chamados",
+              "Fluxos de aprovação e gestão de documentos"
+            ]
+          },
+          {
+            id: "relatoriosExportacao",
+            label: "Precisa exportar relatórios gerenciais?",
+            type: "checkbox",
+            options: [
+              "Relatórios em PDF formatados",
+              "Exportação em Excel / CSV",
+              "Gráficos de acompanhamento em tempo real"
+            ]
+          },
+          {
+            id: "migracaoDados",
+            label: "Existem dados antigos em planilhas ou sistemas que precisam ser importados?",
+            type: "radio",
+            options: [
+              "Sim, precisamos migrar uma base existente",
+              "Não, começaremos do zero",
+              "Ainda não tenho certeza — avaliamos na reunião"
+            ]
+          }
+        ]
+      },
+      E: {
+        code: "Trilha E",
+        nome: "Aplicativo, Plataforma Sob Medida ou SaaS",
+        resumo: "Produto digital autoral, app mobile ou plataforma por assinatura.",
+        perguntas: [
+          {
+            id: "dispositivoPrincipal",
+            label: "Onde os usuários vão acessar com mais frequência?",
+            type: "radio",
+            options: [
+              "Celular (foco mobile / aplicativo)",
+              "Computador (painel web / desktop)",
+              "Ambos na mesma proporção (web responsivo + mobile)"
+            ]
+          },
+          {
+            id: "modeloReceita",
+            label: "Como a plataforma vai gerar receita ou valor?",
+            type: "checkbox",
+            options: [
+              "Assinatura recorrente (planos mensais ou anuais)",
+              "Cobrança por uso, transação ou comissão",
+              "Uso exclusivo interno, institucional ou gratuito"
+            ]
+          },
+          {
+            id: "mvpTop3",
+            label: "Quais são as 3 funcionalidades sem as quais o sistema não pode ir ao ar (MVP)?",
+            type: "textarea",
+            placeholder: "1. ...\n2. ...\n3. ..."
+          }
+        ]
+      },
+      F: {
+        code: "Trilha F",
+        nome: "Projetos Acadêmicos, Pesquisa Científica & Análise de Dados",
+        resumo: "TCC, Mestrado, Doutorado, rastreio clínico em saúde e ferramentas estatísticas.",
+        perguntas: [
+          {
+            id: "contextoAcademico",
+            label: "Qual é o contexto do projeto acadêmico ou científico?",
+            type: "radio",
+            options: [
+              "Graduação / TCC",
+              "Mestrado (acadêmico ou profissional)",
+              "Doutorado / Pós-Doutorado",
+              "Grupo de Pesquisa / Iniciação Científica / Extensão",
+              "Projeto Clínico / Hospitalar / Saúde Pública"
+            ]
+          },
+          {
+            id: "tipoFerramentaCientifica",
+            label: "Que tipo de ferramenta ou sistema precisa ser construído?",
+            type: "checkbox",
+            options: [
+              "App ou sistema de rastreio clínico / triagem (ex.: câncer de mama, saúde preventiva)",
+              "Sistema ou plataforma para análises estatísticas e visualização de dados",
+              "Ferramenta de coleta de dados / questionários clínicos (eCRF)",
+              "Simulador interativo ou ferramenta educacional / didática",
+              "Repositório, painel epidemiológico ou acompanhamento de pacientes"
+            ]
+          },
+          {
+            id: "recursosAnaliticos",
+            label: "Quais recursos técnicos ou analíticos são importantes?",
+            type: "checkbox",
+            options: [
+              "Estatística descritiva e inferencial (testes de hipótese, p-valor, IC)",
+              "Gráficos científicos interativos (boxplot, dispersão, curvas, mapas)",
+              "Escores clínicos, calculadoras de risco ou alertas de encaminhamento",
+              "Importação/exportação estruturada (CSV, Excel, R, Python, SPSS)",
+              "Anonimização / pseudonimização de participantes"
+            ]
+          },
+          {
+            id: "eticaLgpd",
+            label: "O projeto envolve dados sensíveis de saúde ou aprovação de Comitê de Ética (CEP)?",
+            type: "radio",
+            options: [
+              "Sim — precisa de Termo de Consentimento (TCLE) digital e cuidados CEP/LGPD",
+              "Sim — envolve dados de saúde anonimizados / retrospectivos",
+              "Não — trabalha com dados públicos, sintéticos ou sem identificação pessoal",
+              "Ainda estou estruturando essa parte com meu orientador"
+            ]
+          },
+          {
+            id: "detalhesPesquisa",
+            label: "Existe prazo de qualificação/defesa ou detalhes metodológicos importantes?",
+            type: "textarea",
+            placeholder: "Ex.: Defesa prevista para novembro; precisa calcular escore de risco e gerar relatório em PDF..."
+          }
+        ]
+      }
+    };
+
+    // Estado da aplicação
+    let currentStep = 1;
+    let selectedTrilha = "";
+    let lastSubmittedPayload = null;
+    let lastProtocol = "";
+
+    // Renderiza os 6 cards de escolha de trilha na Etapa 1
+    function renderTrilhaCards() {
+      const container = document.getElementById("trilha-cards");
+      container.innerHTML = Object.entries(TRILHAS).map(([key, t]) => `
+        <button type="button" data-trilha="${key}" onclick="selectTrilha('${key}')"
+          class="option-card ${selectedTrilha === key ? 'selected' : ''} text-left p-4 rounded-xl bg-navy-950/60 border border-white/15 hover:border-cyanNebula/50">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-cyanNebula">${t.code}</span>
+            <span class="w-4 h-4 rounded-full border ${selectedTrilha === key ? 'border-cyanNebula bg-cyanNebula' : 'border-slate-500'} flex items-center justify-center">
+              ${selectedTrilha === key ? '<span class="w-1.5 h-1.5 rounded-full bg-navy-950"></span>' : ''}
+            </span>
+          </div>
+          <p class="font-semibold text-sm text-white leading-snug">${t.nome}</p>
+          <p class="text-xs text-slate-400 mt-1">${t.resumo}</p>
+        </button>
+      `).join("");
+    }
+
+    // Renderiza dinamicamente as perguntas da Etapa 2 conforme a trilha escolhida
+    function renderTrackQuestions() {
+      const t = TRILHAS[selectedTrilha];
+      if (!t) return;
+      document.getElementById("step2-badge").textContent = t.code;
+      document.getElementById("step2-title").textContent = t.nome;
+
+      const container = document.getElementById("dynamic-track-questions");
+      container.innerHTML = t.perguntas.map((q, idx) => {
+        const num = idx + 1;
+        if (q.type === "radio") {
+          return `
+            <div class="space-y-2.5">
+              <label class="block text-sm font-semibold text-white">${num}. ${q.label}</label>
+              <div class="space-y-2">
+                ${q.options.map(opt => `
+                  <label class="flex items-start gap-3 p-3 rounded-xl bg-navy-950/60 border border-white/10 cursor-pointer hover:border-cyanNebula/40">
+                    <input type="radio" name="t2_${q.id}" value="${opt}" class="accent-emerald-500 mt-0.5 w-4 h-4 shrink-0" />
+                    <span class="text-sm text-slate-200">${opt}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+        if (q.type === "checkbox") {
+          return `
+            <div class="space-y-2.5">
+              <label class="block text-sm font-semibold text-white">${num}. ${q.label} <span class="text-xs font-normal text-slate-400">(pode marcar mais de uma)</span></label>
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                ${q.options.map(opt => `
+                  <label class="flex items-start gap-2.5 p-3 rounded-xl bg-navy-950/60 border border-white/10 cursor-pointer hover:border-cyanNebula/40">
+                    <input type="checkbox" name="t2_${q.id}" value="${opt}" class="accent-emerald-500 mt-0.5 w-4 h-4 shrink-0" />
+                    <span class="text-xs sm:text-sm text-slate-200">${opt}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-white" for="t2_${q.id}">${num}. ${q.label}</label>
+            <textarea id="t2_${q.id}" rows="3" class="input-nebula w-full rounded-xl px-4 py-2.5 text-sm" placeholder="${q.placeholder || 'Escreva sua resposta...'}"></textarea>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Coleta as respostas da Etapa 2
+    function collectTrackAnswers() {
+      const t = TRILHAS[selectedTrilha];
+      const answers = {};
+      if (!t) return answers;
+
+      t.perguntas.forEach(q => {
+        if (q.type === "radio") {
+          const checked = document.querySelector(`input[name="t2_${q.id}"]:checked`);
+          answers[q.id] = checked ? checked.value : "";
+        } else if (q.type === "checkbox") {
+          const checked = Array.from(document.querySelectorAll(`input[name="t2_${q.id}"]:checked`)).map(el => el.value);
+          answers[q.id] = checked;
+        } else {
+          const el = document.getElementById(`t2_${q.id}`);
+          answers[q.id] = el ? el.value.trim() : "";
+        }
+      });
+      return answers;
+    }
+
+    // Monta o objeto completo do briefing para enviar ao Firestore
+    function buildPayload(protocolo) {
+      const integracoes = Array.from(document.querySelectorAll('input[name="integracoes"]:checked')).map(el => el.value);
+      const t = TRILHAS[selectedTrilha];
+      return {
+        protocolo,
+        status: "novo",
+        trilha: selectedTrilha,
+        trilhaNome: t ? t.nome : "",
+        origem: "site-nebula-publico",
+        criadoEm: serverTimestamp(),
+        criadoEmISO: new Date().toISOString(),
+        parte1: {
+          nomeCliente: document.getElementById("nomeCliente").value.trim(),
+          empresaProjeto: document.getElementById("empresaProjeto").value.trim(),
+          segmento: document.getElementById("segmento").value,
+          segmentoOutro: document.getElementById("segmentoOutro").value.trim(),
+          contato: document.getElementById("contato").value.trim(),
+          dorPrincipal: document.getElementById("dorPrincipal").value.trim(),
+          criterioSucesso: document.getElementById("criterioSucesso").value.trim()
+        },
+        parte2: collectTrackAnswers(),
+        parte3: {
+          perfisUsuarios: document.getElementById("perfisUsuarios").value.trim(),
+          integracoes,
+          integracaoOutra: document.getElementById("integracaoOutra").value.trim(),
+          referenciasVisuais: document.getElementById("referenciasVisuais").value.trim(),
+          corMarca: document.getElementById("corMarca").value,
+          prazo: document.getElementById("prazo").value,
+          faixaInvestimento: document.getElementById("faixaInvestimento").value,
+          observacoesExtras: document.getElementById("observacoesExtras").value.trim()
+        },
+        notasDesenvolvedor: ""
+      };
+    }
+
+    function generateProtocol() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `NB-2026-${rand}`;
+    }
+
+    function showFormError(msg) {
+      const el = document.getElementById("form-error");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function clearFormError() {
+      const el = document.getElementById("form-error");
+      el.classList.add("hidden");
+      el.textContent = "";
+    }
+
+    function validateStep1() {
+      const nome = document.getElementById("nomeCliente").value.trim();
+      const empresa = document.getElementById("empresaProjeto").value.trim();
+      const segmento = document.getElementById("segmento").value;
+      const contato = document.getElementById("contato").value.trim();
+      const dor = document.getElementById("dorPrincipal").value.trim();
+      const sucesso = document.getElementById("criterioSucesso").value.trim();
+
+      if (!nome || !empresa || !segmento || !contato || !dor || !sucesso) {
+        showFormError("Por favor, preencha todos os campos obrigatórios marcados com * antes de continuar.");
+        return false;
+      }
+      if (!selectedTrilha) {
+        showFormError("Selecione uma das 6 opções de solução para carregarmos as perguntas específicas do seu projeto.");
+        return false;
+      }
+      clearFormError();
+      return true;
+    }
+
+    function updateStepUI(step) {
+      currentStep = step;
+      document.getElementById("step-1").classList.toggle("hidden", step !== 1);
+      document.getElementById("step-2").classList.toggle("hidden", step !== 2);
+      document.getElementById("step-3").classList.toggle("hidden", step !== 3);
+
+      document.getElementById("step-counter").textContent = `Etapa ${step} de 3`;
+      document.getElementById("progress-bar").style.width = `${(step / 3) * 100}%`;
+
+      [1, 2, 3].forEach(n => {
+        const lbl = document.getElementById(`lbl-step-${n}`);
+        if (n <= step) {
+          lbl.classList.add("text-cyanNebula", "font-semibold");
+        } else {
+          lbl.classList.remove("text-cyanNebula", "font-semibold");
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Expor funções necessárias para os handlers inline do HTML
+    window.selectTrilha = function(key) {
+      const changed = selectedTrilha !== key;
+      selectedTrilha = key;
+      renderTrilhaCards();
+      if (changed) {
+        renderTrackQuestions();
+      }
+      clearFormError();
+    };
+
+    window.goToStep = function(targetStep) {
+      if (targetStep > 1 && !validateStep1()) return;
+      if (targetStep === 2) {
+        const container = document.getElementById("dynamic-track-questions");
+        if (!container.innerHTML.trim()) renderTrackQuestions();
+      }
+      clearFormError();
+      updateStepUI(targetStep);
+    };
+
+    window.openBriefing = function(preselectTrilha = "") {
+      document.getElementById("view-home").classList.add("hidden");
+      document.getElementById("view-success").classList.add("hidden");
+      document.getElementById("view-briefing").classList.remove("hidden");
+      if (preselectTrilha && TRILHAS[preselectTrilha]) {
+        selectedTrilha = preselectTrilha;
+        renderTrackQuestions();
+      }
+      renderTrilhaCards();
+      updateStepUI(1);
+    };
+
+    window.showHome = function() {
+      document.getElementById("view-briefing").classList.add("hidden");
+      document.getElementById("view-success").classList.add("hidden");
+      document.getElementById("view-home").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.navigateSection = function(sectionId) {
+      document.getElementById("view-briefing").classList.add("hidden");
+      document.getElementById("view-success").classList.add("hidden");
+      document.getElementById("view-home").classList.remove("hidden");
+      setTimeout(() => {
+        const target = document.getElementById(sectionId);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    };
+
+    window.toggleMobileMenu = function() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    };
+
+    window.toggleFaq = function(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = body.classList.contains("hidden");
+      body.classList.toggle("hidden");
+      icon.textContent = isHidden ? "−" : "+";
+    };
+
+    window.toggleOutroSegmento = function() {
+      const val = document.getElementById("segmento").value;
+      document.getElementById("wrap-segmento-outro").classList.toggle("hidden", val !== "Outro");
+    };
+
+    window.setBrandColor = function(hex) {
+      document.getElementById("corMarca").value = hex;
+      document.getElementById("corMarcaHex").textContent = hex.toUpperCase();
+    };
+
+    document.getElementById("corMarca").addEventListener("input", (e) => {
+      document.getElementById("corMarcaHex").textContent = e.target.value.toUpperCase();
+    });
+
+    // Envio REAL para o Cloud Firestore (coleção nebula_briefings)
+    window.submitBriefing = async function() {
+      if (!validateStep1()) {
+        updateStepUI(1);
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit-briefing");
+      const btnText = document.getElementById("btn-submit-text");
+      const spinner = document.getElementById("btn-submit-spinner");
+      const errBox = document.getElementById("submit-error-box");
+
+      errBox.classList.add("hidden");
+      btn.disabled = true;
+      btnText.textContent = "Enviando para a Nébula Sistemas...";
+      spinner.classList.remove("hidden");
+
+      const protocolo = generateProtocol();
+      const payload = buildPayload(protocolo);
+      lastSubmittedPayload = payload;
+      lastProtocol = protocolo;
+
+      try {
+        await addDoc(collection(db, "nebula_briefings"), payload);
+
+        // Exibir tela de sucesso
+        document.getElementById("success-protocol").textContent = protocolo;
+        document.getElementById("success-summary").innerHTML = `
+          <p><strong class="text-white">Solicitante:</strong> ${escapeHtml(payload.parte1.nomeCliente)} (${escapeHtml(payload.parte1.empresaProjeto)})</p>
+          <p><strong class="text-white">Solução escolhida:</strong> ${escapeHtml(TRILHAS[payload.trilha].code)} — ${escapeHtml(payload.trilhaNome)}</p>
+          <p><strong class="text-white">Contato informado:</strong> ${escapeHtml(payload.parte1.contato)}</p>
+        `;
+
+        document.getElementById("view-briefing").classList.add("hidden");
+        document.getElementById("view-success").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Erro ao salvar briefing no Firestore:", err);
+        document.getElementById("submit-error-detail").textContent =
+          `Detalhe técnico: ${err?.code || err?.message || "falha de rede"}. Verifique sua conexão ou tente novamente.`;
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = "Enviar Briefing do Projeto";
+        spinner.classList.add("hidden");
+      }
+    };
+
+    window.copyProtocol = function() {
+      if (!lastProtocol) return;
+      navigator.clipboard.writeText(lastProtocol).then(() => {
+        const b = document.getElementById("btn-copy-protocol");
+        b.textContent = "Protocolo copiado ✓";
+        setTimeout(() => { b.textContent = "Copiar protocolo"; }, 2200);
+      });
+    };
+
+    window.copyBackupSummary = function() {
+      if (!lastSubmittedPayload) return;
+      const p = lastSubmittedPayload;
+      const txt = [
+        `BRIEFING NÉBULA SISTEMAS (${p.protocolo})`,
+        `Nome: ${p.parte1.nomeCliente}`,
+        `Empresa/Projeto: ${p.parte1.empresaProjeto}`,
+        `Segmento: ${p.parte1.segmento}${p.parte1.segmentoOutro ? ' - ' + p.parte1.segmentoOutro : ''}`,
+        `Contato: ${p.parte1.contato}`,
+        `Trilha: ${p.trilha} - ${p.trilhaNome}`,
+        `Dor Principal: ${p.parte1.dorPrincipal}`,
+        `Critério de Sucesso: ${p.parte1.criterioSucesso}`,
+        `Detalhes da Trilha: ${JSON.stringify(p.parte2, null, 2)}`,
+        `Prazo: ${p.parte3.prazo || 'Não informado'} | Investimento: ${p.parte3.faixaInvestimento || 'Não informado'}`
+      ].join("\n");
+      navigator.clipboard.writeText(txt).then(() => {
+        alert("Resumo copiado! Você pode colar e enviar pelo WhatsApp.");
+      });
+    };
+
+    window.resetAndGoHome = function() {
+      document.getElementById("briefing-form").reset();
+      selectedTrilha = "";
+      document.getElementById("corMarcaHex").textContent = "#2E9E75";
+      document.getElementById("dynamic-track-questions").innerHTML = "";
+      document.getElementById("wrap-segmento-outro").classList.add("hidden");
+      renderTrilhaCards();
+      showHome();
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Inicialização
+    renderTrilhaCards();
+  </script>
+</body>
+</html>
